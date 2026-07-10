@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <defs>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="cardG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f8fafc"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="720" fill="#f8fafc"/>
+
+  <!-- Top bar -->
+  <rect x="0" y="0" width="1200" height="64" fill="#0f172a"/>
+  <circle cx="32" cy="32" r="10" fill="#3b82f6"/>
+  <text x="52" y="38" font-size="16" font-weight="600" fill="#f1f5f9">Analytics dashboard</text>
+  <text x="1148" y="38" font-size="13" text-anchor="end" fill="#94a3b8">ilyas@analytics ▾</text>
+
+  <!-- Page header -->
+  <text x="40" y="112" font-size="26" font-weight="700" fill="#0f172a">Overview</text>
+  <text x="40" y="136" font-size="13" fill="#64748b">Server-rendered · URL-driven range · Prisma raw SQL aggregates</text>
+
+  <!-- Range picker -->
+  <g transform="translate(720, 96)">
+    <rect x="0" y="0" width="60" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="30" y="21" font-size="12" text-anchor="middle" fill="#475569">7d</text>
+    <rect x="68" y="0" width="60" height="32" rx="6" fill="#0f172a"/>
+    <text x="98" y="21" font-size="12" text-anchor="middle" fill="#f8fafc" font-weight="600">30d</text>
+    <rect x="136" y="0" width="60" height="32" rx="6" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="166" y="21" font-size="12" text-anchor="middle" fill="#475569">90d</text>
+    <text x="204" y="21" font-size="12" fill="#94a3b8">?from=2026-06-10&amp;to=2026-07-10</text>
+  </g>
+
+  <!-- KPI cards -->
+  <g transform="translate(40, 170)">
+    <g>
+      <rect width="270" height="110" rx="12" fill="url(#cardG)" stroke="#e2e8f0"/>
+      <text x="20" y="34" font-size="12" font-weight="500" fill="#64748b">REVENUE</text>
+      <text x="20" y="74" font-size="30" font-weight="700" fill="#0f172a">$248,320</text>
+      <text x="20" y="94" font-size="12" fill="#10b981">▲ 12.4% vs prev period</text>
+    </g>
+    <g transform="translate(285, 0)">
+      <rect width="270" height="110" rx="12" fill="url(#cardG)" stroke="#e2e8f0"/>
+      <text x="20" y="34" font-size="12" font-weight="500" fill="#64748b">ORDERS</text>
+      <text x="20" y="74" font-size="30" font-weight="700" fill="#0f172a">1,847</text>
+      <text x="20" y="94" font-size="12" fill="#10b981">▲ 8.1%</text>
+    </g>
+    <g transform="translate(570, 0)">
+      <rect width="270" height="110" rx="12" fill="url(#cardG)" stroke="#e2e8f0"/>
+      <text x="20" y="34" font-size="12" font-weight="500" fill="#64748b">CUSTOMERS</text>
+      <text x="20" y="74" font-size="30" font-weight="700" fill="#0f172a">1,204</text>
+      <text x="20" y="94" font-size="12" fill="#10b981">▲ 5.7%</text>
+    </g>
+    <g transform="translate(855, 0)">
+      <rect width="270" height="110" rx="12" fill="url(#cardG)" stroke="#e2e8f0"/>
+      <text x="20" y="34" font-size="12" font-weight="500" fill="#64748b">AOV</text>
+      <text x="20" y="74" font-size="30" font-weight="700" fill="#0f172a">$134</text>
+      <text x="20" y="94" font-size="12" fill="#ef4444">▼ 2.1%</text>
+    </g>
+  </g>
+
+  <!-- Line chart card -->
+  <g transform="translate(40, 310)">
+    <rect width="740" height="360" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="24" y="34" font-size="15" font-weight="600" fill="#0f172a">Revenue by day</text>
+    <text x="24" y="52" font-size="12" fill="#64748b">SQL GROUP BY on createdAt (SQLite / Postgres)</text>
+
+    <!-- axes -->
+    <line x1="60" y1="310" x2="716" y2="310" stroke="#e2e8f0"/>
+    <line x1="60" y1="90" x2="60" y2="310" stroke="#e2e8f0"/>
+    <text x="52" y="115" font-size="10" text-anchor="end" fill="#94a3b8">12k</text>
+    <text x="52" y="180" font-size="10" text-anchor="end" fill="#94a3b8">8k</text>
+    <text x="52" y="245" font-size="10" text-anchor="end" fill="#94a3b8">4k</text>
+    <text x="52" y="310" font-size="10" text-anchor="end" fill="#94a3b8">0</text>
+
+    <!-- area under line -->
+    <path fill="url(#area)" d="M60,260 L110,240 L160,220 L210,200 L260,180 L310,190 L360,170 L410,140 L460,155 L510,125 L560,145 L610,115 L660,130 L716,105 L716,310 L60,310 Z"/>
+    <!-- main line -->
+    <path fill="none" stroke="#3b82f6" stroke-width="2.5" d="M60,260 L110,240 L160,220 L210,200 L260,180 L310,190 L360,170 L410,140 L460,155 L510,125 L560,145 L610,115 L660,130 L716,105"/>
+
+    <!-- x labels -->
+    <text x="60" y="330" font-size="10" fill="#94a3b8">Jun 10</text>
+    <text x="230" y="330" font-size="10" fill="#94a3b8">Jun 20</text>
+    <text x="400" y="330" font-size="10" fill="#94a3b8">Jun 30</text>
+    <text x="570" y="330" font-size="10" fill="#94a3b8">Jul 5</text>
+    <text x="700" y="330" font-size="10" fill="#94a3b8">Jul 10</text>
+  </g>
+
+  <!-- Sources card -->
+  <g transform="translate(795, 310)">
+    <rect width="365" height="360" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="24" y="34" font-size="15" font-weight="600" fill="#0f172a">Revenue by source</text>
+    <text x="24" y="52" font-size="12" fill="#64748b">Server Component · Recharts</text>
+
+    <g transform="translate(24, 80)">
+      <text x="0" y="10" font-size="12" fill="#334155">Organic search</text>
+      <rect x="0" y="18" width="280" height="14" rx="3" fill="#e2e8f0"/>
+      <rect x="0" y="18" width="220" height="14" rx="3" fill="#3b82f6"/>
+      <text x="290" y="30" font-size="12" fill="#64748b">$96k</text>
+
+      <text x="0" y="60" font-size="12" fill="#334155">Direct</text>
+      <rect x="0" y="68" width="280" height="14" rx="3" fill="#e2e8f0"/>
+      <rect x="0" y="68" width="160" height="14" rx="3" fill="#6366f1"/>
+      <text x="290" y="80" font-size="12" fill="#64748b">$68k</text>
+
+      <text x="0" y="110" font-size="12" fill="#334155">Referral</text>
+      <rect x="0" y="118" width="280" height="14" rx="3" fill="#e2e8f0"/>
+      <rect x="0" y="118" width="110" height="14" rx="3" fill="#8b5cf6"/>
+      <text x="290" y="130" font-size="12" fill="#64748b">$44k</text>
+
+      <text x="0" y="160" font-size="12" fill="#334155">Paid social</text>
+      <rect x="0" y="168" width="280" height="14" rx="3" fill="#e2e8f0"/>
+      <rect x="0" y="168" width="70" height="14" rx="3" fill="#ec4899"/>
+      <text x="290" y="180" font-size="12" fill="#64748b">$28k</text>
+
+      <text x="0" y="210" font-size="12" fill="#334155">Email</text>
+      <rect x="0" y="218" width="280" height="14" rx="3" fill="#e2e8f0"/>
+      <rect x="0" y="218" width="32" height="14" rx="3" fill="#f59e0b"/>
+      <text x="290" y="230" font-size="12" fill="#64748b">$12k</text>
+    </g>
+  </g>
+</svg>

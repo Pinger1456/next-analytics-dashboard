@@ -5,15 +5,12 @@
 //     разница на порядок.
 //   - Все запросы принимают fromDate/toDate — не тянем всю таблицу в память.
 
-import { format, subDays } from 'date-fns';
+import { format } from 'date-fns';
 import { prisma } from './db';
+import type { DateRange } from './date-range';
 
-export type DateRange = { from: Date; to: Date };
-
-export function defaultRange(): DateRange {
-  const to = new Date();
-  return { from: subDays(to, 30), to };
-}
+export { defaultRange } from './date-range';
+export type { DateRange } from './date-range';
 
 export async function getKpis({ from, to }: DateRange) {
   const rows = await prisma.$queryRaw<

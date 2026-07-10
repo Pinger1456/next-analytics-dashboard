@@ -1,8 +1,42 @@
 # next-analytics-dashboard
 
+![Next.js 15](https://img.shields.io/badge/Next.js-15-000000?logo=next.js&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?logo=prisma&logoColor=white)
+![Recharts](https://img.shields.io/badge/Recharts-8884D8)
+![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?logo=tailwindcss&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+[![CI](https://github.com/Pinger1456/next-analytics-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/Pinger1456/next-analytics-dashboard/actions/workflows/ci.yml)
+
 Sanitized skeleton of a production analytics dashboard I built for a franchise network. Same shape, mock data, no client business logic.
 
 **Stack:** Next.js 15 (App Router) · React 19 · Prisma · SQLite (swap to Postgres by changing one line) · Recharts · Tailwind.
+
+## Screenshot
+
+![Dashboard preview](./docs/dashboard.svg)
+
+_Server-rendered dashboard with KPI cards, revenue line chart, source-breakdown bars, and URL-driven range picker (7d / 30d / 90d)._
+
+## Data flow
+
+```mermaid
+flowchart LR
+    URL["/dashboard?from=&to="] --> P[app/dashboard/page.tsx<br/>Server Component]
+    P --> M[lib/metrics.ts]
+    M -- prisma.$queryRaw --> DB[(SQLite / Postgres)]
+    M --> K[getKpis]
+    M --> R[getRevenueByDay]
+    M --> S[getRevenueBySource]
+    K --> KC[KpiCard × 4<br/>server]
+    R --> RC[RevenueChart<br/>'use client']
+    S --> SC[SourceBreakdown<br/>server]
+    P --> RP[RangePicker<br/>'use client' → router.push]
+    RP -.updates URL.-> URL
+```
+
+Server Components everywhere except charts. Aggregations run as `GROUP BY` in SQL, not in JS.
 
 ## What it does
 

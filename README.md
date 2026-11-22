@@ -7,7 +7,7 @@
 ![Recharts](https://img.shields.io/badge/Recharts-8884D8)
 ![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?logo=tailwindcss&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
-[![CI](https://github.com/Pinger1456/next-analytics-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/Pinger1456/next-analytics-dashboard/actions/workflows/ci.yml)
+[![CI](https://github.com/IlyasZiganshn/next-analytics-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/IlyasZiganshn/next-analytics-dashboard/actions/workflows/ci.yml)
 
 Sanitized skeleton of a production analytics dashboard I built for a franchise network. Same shape, mock data, no client business logic.
 
@@ -90,7 +90,3 @@ prisma/
 - No caching layer. `revalidate` on the page or React Cache for repeated calls would be the first step.
 - No client-side interactivity beyond range presets. Real dashboard would have compare-vs-prev-period, drilldowns, export CSV.
 - No tests. In the prod version, `getKpis()` / `getRevenueByDay()` are unit-tested against a fixed seed.
-
-## Interview crib sheet
-
-See [`INTERVIEW_NOTES.md`](./INTERVIEW_NOTES.md).
